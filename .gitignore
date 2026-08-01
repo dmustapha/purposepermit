@@ -37,3 +37,5 @@ PLAN.md
 DEEP-RESEARCH.md
 DOMAIN-GUIDE.md
 concerns.md
+.vercel
+.env*
