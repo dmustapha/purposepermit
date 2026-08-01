@@ -1,0 +1,17 @@
+export const analysisId = "biomarker.mean.v1" as const;
+export const analysisVersion = "1" as const;
+export const metric = "mean_biomarker_score" as const;
+export const resultSchemaVersion = "purpose-permit/result/v1" as const;
+export const unit = "normalized score" as const;
+export const lifecycleVersion = "1" as const;
+export type Hex = `0x${string}`;
+export type Address = `0x${string}`;
+export type RunStatus = "reserved" | "submitted" | "running" | "validating" | "completed" | "failed" | "unresolved";
+export type CatalogueCard = { analysisId: typeof analysisId; analysisVersion: typeof analysisVersion; title: "Mean biomarker score"; metric: typeof metric; unit: typeof unit; executable: true };
+export type RequestView = { permitId: Hex; nonceCommitment: Hex; state: "awaiting-settlement" | "denied"; observedAt: string };
+export type Result = { schemaVersion: typeof resultSchemaVersion; analysisId: typeof analysisId; metric: typeof metric; value: number; unit: typeof unit; valueMicros: number };
+export type RunView = { runId: string; status: RunStatus; settlementTxHash: Hex; result?: Result; receiptUid?: Hex; receiptCommitment?: Hex; receiptConsumerAddress?: Address; receiptConsumerTxHash?: Hex; replayRejected?: boolean; observedAt: string };
+export type ProofView = { gateAddress: Address; settlementTxHash?: Hex; receiptUid?: Hex; receiptConsumerTxHash?: Hex; replayRejected?: boolean; status: "pending" | "complete" | "failed"; observedAt?: string };
+export type SettledPermit = { permitId: Hex; nonceCommitment: Hex; requester: Address; analysisId: typeof analysisId; analysisVersion: typeof analysisVersion; settlementTxHash: Hex; gateAddress: Address; chainId: number };
+export type OceanStart = { idempotencyKey: string; orderCommitment: Hex };
+export type OceanJob = { providerJobId: string; state: "accepted" | "running" | "succeeded" | "failed"; bundlePath?: string };
